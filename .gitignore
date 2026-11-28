@@ -1,0 +1,36 @@
+# Root ignore rules
+node_modules/
+dist/
+.vite/
+coverage/
+*.local
+
+# Environment secrets
+!.env.example
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+
+# Java / Maven
+target/
+!.mvn/wrapper/maven-wrapper.jar
+*.class
+*.log
+
+# Uploaded media and runtime storage
+backend/storage/
+storage/
+uploads/
+
+# IDE and operating system
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Generated documentation
+HELP.md
+config.bat

@@ -1,0 +1,23 @@
+name: BakeSync development stack
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: bakesync-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-bakesync}
+      POSTGRES_USER: ${POSTGRES_USER:-bakesync}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in your environment or .env file}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - bakesync-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-bakesync} -d ${POSTGRES_DB:-bakesync}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  bakesync-postgres-data:
